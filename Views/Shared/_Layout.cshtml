@@ -1,0 +1,341 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Travel Mate</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Travel_Mate.styles.css" asp-append-version="true" />
+
+    
+<style>
+    :root {
+        --tm-bg: #10131C;
+        --tm-card: #202635;
+        --tm-gold: #C6A66B;
+        --tm-gold-dark: #A98A50;
+        --tm-text: #F4F0E8;
+        --tm-muted: #AAAFC0;
+        --tm-border: #343C4D;
+    }
+
+    body {
+        background: var(--tm-bg);
+        color: var(--tm-text);
+        font-family: Arial, sans-serif;
+    }
+
+    /* LUXURY NAVBAR */
+    .tm-navbar {
+        background: #171C28;
+        border-bottom: 1px solid var(--tm-border);
+        padding: 17px 0;
+    }
+
+    .tm-brand {
+        color: var(--tm-text) !important;
+        font-family: Georgia, serif;
+        font-size: 25px;
+        font-weight: 600;
+        letter-spacing: -1px;
+    }
+
+    .tm-brand span {
+        color: var(--tm-gold);
+    }
+
+    .tm-navbar .nav-link {
+        color: #D0D3DC !important;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 15px !important;
+        transition: color .2s ease;
+    }
+
+    .tm-navbar .nav-link:hover {
+        color: var(--tm-gold) !important;
+    }
+
+    .tm-navbar .navbar-toggler {
+        border-color: var(--tm-border);
+    }
+
+    .tm-navbar .navbar-toggler:focus {
+        box-shadow: none;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+        background: var(--tm-gold);
+        border-color: var(--tm-gold);
+        color: #171C28;
+        font-weight: 600;
+    }
+
+    .btn-primary:hover {
+        background: var(--tm-gold-dark);
+        border-color: var(--tm-gold-dark);
+        color: #FFFFFF;
+    }
+
+    /* CARDS */
+    .card {
+        border: 1px solid var(--tm-border);
+        border-radius: 10px;
+        background: var(--tm-card);
+        color: var(--tm-text);
+        box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+    }
+
+    /* FORM CONTROLS */
+    .form-control,
+    .form-select {
+        background: #171C28;
+        color: var(--tm-text);
+        border-color: var(--tm-border);
+    }
+
+    .form-control::placeholder {
+        color: var(--tm-muted);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        background: #171C28;
+        color: var(--tm-text);
+        border-color: var(--tm-gold);
+        box-shadow: 0 0 0 .2rem rgba(198, 166, 107, .15);
+    }
+
+    .form-select option {
+        background: #171C28;
+        color: var(--tm-text);
+    }
+
+    /* FOOTER */
+    .tm-footer {
+        background: #090C13;
+        color: var(--tm-text);
+        padding: 55px 0 22px;
+        margin-top: 60px;
+        border-top: 1px solid var(--tm-border);
+    }
+
+    .tm-footer h5 {
+        font-family: Georgia, serif;
+        font-size: 25px;
+        font-weight: 400;
+    }
+
+    .tm-footer p {
+        color: var(--tm-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .tm-footer a {
+        color: #D0D3DC;
+        text-decoration: none;
+        font-size: 14px;
+        margin-left: 18px;
+    }
+
+    .tm-footer a:hover {
+        color: var(--tm-gold);
+    }
+
+    .tm-footer hr {
+        border-color: var(--tm-border);
+    }
+
+    @@media (max-width: 576px) {
+        .tm-brand {
+            font-size: 22px;
+        }
+
+        .tm-footer a {
+            margin: 0 10px 0 0;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-sm tm-navbar shadow-sm">
+            <div class="container">
+
+                <a class="navbar-brand tm-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    ✈ Travel <span>Mate.</span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#travelNavbar"
+                        aria-controls="travelNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="travelNavbar">
+
+                    <ul class="navbar-nav ms-auto align-items-sm-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Trips"
+                               asp-action="Index">
+                                My Trips
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Hotels"
+                               asp-action="Index">
+                                Hotels
+                            </a>
+                        </li>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Bookings"
+                                   asp-action="MyBookings">
+                                    My Bookings
+                                </a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Trips"
+                               asp-action="Dashboard">
+                                Dashboard
+                            </a>
+                        </li>
+
+                       
+
+                        <li class="nav-item ms-sm-2">
+                            <a class="btn btn-primary rounded-1 px-4 py-2"
+                               asp-controller="Trips"
+                               asp-action="Create">
+                                Plan a Trip →
+                            </a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link">Hello, @User.Identity.Name</span>
+                            </li>
+
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="nav-link btn btn-link">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account"
+                                   asp-action="Login">Login</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account"
+                                   asp-action="Register">Register</a>
+                            </li>
+                        }
+
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="tm-footer">
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h5>✈ Travel Mate.</h5>
+
+                    <p class="mb-0">
+                        Discover beautiful places. Plan meaningful
+                        journeys. Create memories that last forever.
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <a asp-controller="Home"
+                       asp-action="Index">
+                        Home
+                    </a>
+
+                    <a asp-controller="Trips"
+                       asp-action="Index">
+                        My Trips
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Privacy">
+                        Privacy
+                    </a>
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <p class="text-center mb-0">
+                © @DateTime.Now.Year Travel Mate. Made for the love of travel.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

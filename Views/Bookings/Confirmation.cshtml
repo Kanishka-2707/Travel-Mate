@@ -1,0 +1,56 @@
+﻿
+@model Travel_Mate.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+
+<div class="container py-5">
+
+    <div class="card shadow border-0 mx-auto p-4"
+         style="max-width:650px; border-radius:16px;">
+
+        <div class="text-center mb-4">
+            <h1 style="color:#C65332;">✓ Booking Confirmed!</h1>
+            <p class="text-muted">
+                Your Travel Mate demo booking has been saved.
+            </p>
+        </div>
+
+        <hr />
+
+        <h3 style="font-family:Georgia,serif;">
+            @Model.Hotel?.Name
+        </h3>
+
+        <p class="text-muted">📍 @Model.Hotel?.Location</p>
+
+        <hr />
+
+        <p><strong>Booking ID:</strong> @Model.BookingReference</p>
+        <p><strong>Guest:</strong> @Model.GuestName</p>
+        <p><strong>Email:</strong> @Model.GuestEmail</p>
+        <p><strong>Check-in:</strong> @Model.CheckIn.ToString("dd MMM yyyy")</p>
+        <p><strong>Check-out:</strong> @Model.CheckOut.ToString("dd MMM yyyy")</p>
+        <p><strong>Guests:</strong> @Model.NumberOfGuests</p>
+
+        <hr />
+
+        <h3 style="color:#C65332;">
+            Total: ₹@Model.TotalPrice.ToString("N0")
+        </h3>
+
+        <p class="text-muted small mt-3">
+            This is a demo booking confirmation only. No actual hotel
+            reservation or payment has been made.
+        </p>
+
+        <a asp-controller="Hotels"
+           asp-action="Index"
+           class="btn mt-3"
+           style="background:#C65332; color:white;">
+            Explore More Hotels
+        </a>
+
+    </div>
+</div>

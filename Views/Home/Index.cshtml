@@ -1,0 +1,371 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .travel-home {
+        color: #332C27;
+        font-family: 'Georgia', serif;
+    }
+
+    .hero {
+        min-height: 540px;
+        display: flex;
+        align-items: center;
+        padding: 65px;
+        border-radius: 8px;
+        color: white;
+        background: linear-gradient(90deg, rgba(25, 27, 25, .75), rgba(25, 27, 25, .08)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 650px;
+    }
+
+    .hero-label {
+        letter-spacing: 4px;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .hero h1 {
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        line-height: 1.1;
+        font-weight: 400;
+        margin: 25px 0;
+    }
+
+    .hero p {
+        font-family: Arial, sans-serif;
+        line-height: 1.8;
+        max-width: 480px;
+        color: #f4eee8;
+    }
+
+    .btn-luxury {
+        background: #C65332;
+        color: white;
+        border: 1px solid #C65332;
+        padding: 14px 28px;
+        border-radius: 3px;
+        font-family: Arial, sans-serif;
+        transition: .3s;
+    }
+
+        .btn-luxury:hover {
+            background: #A63F25;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-outline-luxury {
+        color: white;
+        border: 1px solid white;
+        padding: 14px 28px;
+        border-radius: 3px;
+        font-family: Arial, sans-serif;
+    }
+
+        .btn-outline-luxury:hover {
+            background: white;
+            color: #332C27;
+        }
+
+    .section-label {
+        color: #C65332;
+        letter-spacing: 3px;
+        font: 600 11px Arial, sans-serif;
+    }
+
+    .section-heading {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 400;
+    }
+
+    .destination-card {
+        border: none;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #fff;
+        transition: transform .3s, box-shadow .3s;
+    }
+
+        .destination-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.12);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .destination-card .card-body {
+            padding: 23px;
+        }
+
+        .destination-card h5 {
+            font-size: 23px;
+            font-weight: 400;
+        }
+
+        .destination-card p {
+            font: 14px/1.7 Arial, sans-serif;
+            color: #777;
+        }
+
+    .closing-section {
+        background: #F1E9DF;
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+        .closing-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+        }
+        .hotel-search {
+    background: #FFF8F1;
+    padding: 30px;
+    margin: -20px auto 60px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    font-family: Arial, sans-serif;
+}
+
+.hotel-search label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #66564D;
+    margin-bottom: 8px;
+}
+
+.hotel-search .form-control {
+    min-height: 48px;
+    border: 1px solid #DED2C8;
+    border-radius: 5px;
+}
+
+.hotel-search .btn {
+    min-height: 48px;
+}
+
+    @@media (max-width: 768px) {
+        .hero {
+            min-height: 480px;
+            padding: 30px;
+        }
+
+        .destination-card img {
+            height: 230px;
+        }
+    }
+</style>
+
+<div class="travel-home">
+
+    <div class="container-fluid px-md-4 mt-4">
+
+        <!-- HERO SECTION -->
+        <section class="hero mb-5">
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    DISCOVER · EXPLORE · EXPERIENCE
+                </span>
+
+                <h1>
+                    The world is<br />
+                    waiting for you.
+                </h1>
+
+                <p class="fs-6 mb-4">
+                    Discover extraordinary destinations, plan
+                    meaningful journeys, and create memories
+                    that stay with you forever.
+                </p>
+
+                <a asp-controller="Trips"
+                   asp-action="Create"
+                   class="btn btn-luxury me-2 mb-2">
+                    Plan Your Journey →
+                </a>
+
+                <a asp-controller="Trips"
+                   asp-action="Index"
+                   class="btn btn-outline-luxury mb-2">
+                    My Trips
+                </a>
+
+            </div>
+        </section>
+
+        <!-- HOTEL SEARCH -->
+<section class="container">
+    <div class="hotel-search">
+
+        <div class="text-center mb-4">
+            <p class="section-label">FIND YOUR PERFECT STAY</p>
+            <h2 class="section-heading">Where would you like to stay?</h2>
+        </div>
+
+        <form asp-controller="Hotels" asp-action="Index" method="get">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label>Destination</label>
+                    <input type="text" name="location"
+                           class="form-control"
+                           placeholder="Enter city or destination" />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Check-in</label>
+                    <input type="date" name="checkIn"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Check-out</label>
+                    <input type="date" name="checkOut"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-2">
+                    <label>Guests</label>
+                    <select name="guests" class="form-control">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                    </select>
+                </div>
+
+                <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-luxury px-5">
+                        Search Hotels →
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</section>
+        <!-- DESTINATIONS -->
+        <section class="container py-4 mb-5">
+
+            <div class="text-center mb-5">
+
+                <p class="section-label">
+                    CURATED FOR YOUR NEXT ESCAPE
+                </p>
+
+                <h2 class="section-heading">
+                    Discover beautiful places
+                </h2>
+
+                <p class="text-muted mt-3"
+                   style="font-family: Arial, sans-serif;">
+                    Find inspiration for journeys worth remembering.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card destination-card h-100">
+
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=85"
+                             alt="Taj Mahal, Agra" />
+
+                        <div class="card-body">
+                            <span class="section-label">INDIA</span>
+                            <h5 class="mt-2">Agra</h5>
+                            <p>
+                                Discover timeless architecture
+                                and the beauty of India's heritage.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card destination-card h-100">
+
+                        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85"
+                             alt="New York skyline" />
+
+                        <div class="card-body">
+                            <span class="section-label">UNITED STATES</span>
+                            <h5 class="mt-2">New York</h5>
+                            <p>
+                                Experience iconic city views,
+                                culture, and endless possibilities.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card destination-card h-100">
+
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+                             alt="Mountain landscape" />
+
+                        <div class="card-body">
+                            <span class="section-label">NATURE ESCAPE</span>
+                            <h5 class="mt-2">Mountain Retreats</h5>
+                            <p>
+                                Escape into peaceful landscapes
+                                and breathtaking mountain views.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CLOSING SECTION -->
+        <section class="closing-section mb-4">
+
+            <p class="section-label">
+                YOUR JOURNEY BEGINS HERE
+            </p>
+
+            <h2 class="mb-3">
+                Somewhere wonderful awaits.
+            </h2>
+
+            <p class="text-muted mb-4"
+               style="font-family: Arial, sans-serif;">
+                Make your next journey a story worth telling.
+            </p>
+
+            <a asp-controller="Trips"
+               asp-action="Create"
+               class="btn btn-luxury">
+                Start Planning →
+            </a>
+
+        </section>
+
+    </div>
+
+</div>

@@ -1,0 +1,104 @@
+﻿
+@model Travel_Mate.Models.Trip
+
+@{
+    ViewData["Title"] = "Trip Details";
+
+    var today = DateTime.Today;
+
+    var status = today < Model.StartDate.Date
+        ? "Upcoming"
+        : today > Model.EndDate.Date
+            ? "Completed"
+            : "Ongoing";
+
+    var duration = (Model.EndDate.Date - Model.StartDate.Date).Days + 1;
+}
+
+<div class="container mt-5 mb-5" style="max-width: 800px;">
+
+    <div class="p-4 p-md-5 rounded-4 shadow-sm"
+         style="background: linear-gradient(135deg, #EAF6FF, #FFFFFF);">
+
+        <p class="text-uppercase fw-bold mb-2"
+           style="color: #176B87; letter-spacing: 2px;">
+            YOUR JOURNEY
+        </p>
+
+        <h1 class="fw-bold mb-3" style="color: #102A43;">
+            @Model.Title ✈️
+        </h1>
+
+        <p class="fs-5 mb-4" style="color: #176B87;">
+            📍 @Model.Destination
+        </p>
+
+        <hr />
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-sm-6">
+                <p class="text-muted mb-1">Start Date</p>
+                <h5 class="fw-bold">
+                    @Model.StartDate.ToString("dd MMM yyyy")
+                </h5>
+            </div>
+
+            <div class="col-sm-6">
+                <p class="text-muted mb-1">End Date</p>
+                <h5 class="fw-bold">
+                    @Model.EndDate.ToString("dd MMM yyyy")
+                </h5>
+            </div>
+
+            <div class="col-sm-6">
+                <p class="text-muted mb-1">Trip Duration</p>
+                <h5 class="fw-bold">@duration days</h5>
+            </div>
+
+            <div class="col-sm-6">
+                <p class="text-muted mb-1">Planned Budget</p>
+                <h5 class="fw-bold">
+                    ₹@Model.Budget.ToString("N2")
+                </h5>
+            </div>
+
+            <div class="col-12">
+                <p class="text-muted mb-2">Trip Status</p>
+
+                @if (status == "Upcoming")
+                {
+                    <span class="badge bg-success fs-6">Upcoming</span>
+                }
+                else if (status == "Completed")
+                {
+                    <span class="badge bg-secondary fs-6">Completed</span>
+                }
+                else
+                {
+                    <span class="badge bg-primary fs-6">Ongoing</span>
+                }
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-5">
+
+            <a asp-controller="Trips"
+               asp-action="Index"
+               class="btn btn-outline-secondary rounded-pill px-4">
+                ← Back to My Trips
+            </a>
+
+            <a asp-controller="Trips"
+               asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary rounded-pill px-4"
+               style="background-color: #176B87; border-color: #176B87;">
+                ✏️ Edit Trip
+            </a>
+
+        </div>
+
+    </div>
+</div>

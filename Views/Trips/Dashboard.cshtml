@@ -1,0 +1,268 @@
+﻿
+@{
+    ViewData["Title"] = "Travel Dashboard";
+}
+
+<style>
+    .dashboard-label {
+        color: #C6A66B;
+        letter-spacing: 2px;
+        font-size: 12px;
+    }
+
+    .dashboard-title {
+        color: #F4F0E8;
+        font-family: Georgia, serif;
+    }
+
+    .dashboard-subtitle {
+        color: #AAAFC0;
+    }
+
+    .dashboard-section-title {
+        color: #F4F0E8;
+        font-family: Georgia, serif;
+    }
+
+    .dashboard-card {
+        background: #202635;
+        border: 1px solid #343C4D;
+        border-radius: 14px;
+        color: #F4F0E8;
+        transition: transform .25s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .dashboard-card p {
+        color: #AAAFC0;
+    }
+
+    .dashboard-number {
+        color: #C6A66B;
+    }
+
+    .booking-details {
+        color: #D0D3DC;
+        font-size: 14px;
+    }
+
+    .booking-price {
+        color: #C6A66B;
+    }
+
+    .btn-dashboard {
+        background: #C6A66B;
+        color: #171C28;
+        border: 1px solid #C6A66B;
+        font-weight: 600;
+    }
+
+    .btn-dashboard:hover {
+        background: #A98A50;
+        border-color: #A98A50;
+        color: white;
+    }
+
+    .btn-dashboard-outline {
+        border: 1px solid #C6A66B;
+        color: #C6A66B;
+        font-weight: 600;
+    }
+
+    .btn-dashboard-outline:hover {
+        background: #C6A66B;
+        color: #171C28;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+        <p class="text-uppercase fw-bold mb-2 dashboard-label">
+            YOUR TRAVEL OVERVIEW
+        </p>
+
+        <h1 class="fw-bold dashboard-title">
+            Travel Dashboard 🌍
+        </h1>
+
+        <p class="dashboard-subtitle">
+            Track your trips, budgets, and travel progress in one place.
+        </p>
+    </div>
+
+    <!-- TRIP STATISTICS -->
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+                    <div class="fs-1">🧳</div>
+                    <p class="mb-1">Total Trips</p>
+                    <h2 class="fw-bold dashboard-number">
+                        @ViewBag.TotalTrips
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+                    <div class="fs-1">💰</div>
+                    <p class="mb-1">Total Planned Budget</p>
+                    <h2 class="fw-bold dashboard-number">
+                        ₹@(((decimal)ViewBag.TotalBudget).ToString("N2"))
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+                    <div class="fs-1">🟢</div>
+                    <p class="mb-1">Upcoming Trips</p>
+                    <h2 class="fw-bold dashboard-number">
+                        @ViewBag.UpcomingTrips
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+                    <div class="fs-1">🔵</div>
+                    <p class="mb-1">Ongoing Trips</p>
+                    <h2 class="fw-bold dashboard-number">
+                        @ViewBag.OngoingTrips
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+                    <div class="fs-1">✅</div>
+                    <p class="mb-1">Completed Trips</p>
+                    <h2 class="fw-bold dashboard-number">
+                        @ViewBag.CompletedTrips
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HOTEL BOOKING OVERVIEW -->
+    <div class="mt-5 mb-4">
+        <h3 class="fw-bold dashboard-section-title">
+            Hotel Booking Overview 🏨
+        </h3>
+        <p class="dashboard-subtitle">
+            Keep track of your hotel stays.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+                    <div class="fs-1">🏨</div>
+                    <p class="mb-1">Total Hotel Bookings</p>
+                    <h2 class="fw-bold dashboard-number">
+                        @ViewBag.TotalBookings
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+                    <div class="fs-1">🧳</div>
+                    <p class="mb-1">Upcoming Hotel Stays</p>
+                    <h2 class="fw-bold dashboard-number">
+                        @ViewBag.UpcomingStays
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECENT HOTEL BOOKINGS -->
+    <div class="mt-5">
+        <h3 class="fw-bold mb-3 dashboard-section-title">
+            Recent Hotel Bookings
+        </h3>
+
+        @if (ViewBag.RecentBookings.Count > 0)
+        {
+            <div class="row g-3">
+
+                @foreach (var booking in ViewBag.RecentBookings)
+                {
+                    <div class="col-md-4">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-body p-4">
+
+                                <h5 class="fw-bold">
+                                    @booking.Hotel?.Name
+                                </h5>
+
+                                <p class="booking-details mb-2">
+                                    📍 @booking.Hotel?.Location
+                                </p>
+
+                                <p class="booking-details">
+                                    Check-in: @booking.CheckIn.ToString("dd MMM yyyy")
+                                </p>
+
+                                <p class="booking-details">
+                                    Check-out: @booking.CheckOut.ToString("dd MMM yyyy")
+                                </p>
+
+                                <p class="fw-bold mt-2 booking-price">
+                                    ₹@booking.TotalPrice.ToString("N0")
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <p class="dashboard-subtitle">
+                No hotel bookings yet. Explore hotels to plan your stay!
+            </p>
+        }
+    </div>
+
+    <!-- DASHBOARD BUTTONS -->
+    <div class="mt-5 d-flex flex-wrap gap-3">
+
+        <a asp-controller="Trips"
+           asp-action="Index"
+           class="btn btn-dashboard rounded-pill px-4">
+            View My Trips
+        </a>
+
+        <a asp-controller="Trips"
+           asp-action="Create"
+           class="btn btn-dashboard-outline rounded-pill px-4">
+            + Plan a New Trip
+        </a>
+
+    </div>
+
+</div>

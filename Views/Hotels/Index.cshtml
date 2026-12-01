@@ -1,0 +1,197 @@
+﻿
+@model IEnumerable<Travel_Mate.Models.Hotel>
+
+@{
+    ViewData["Title"] = "Explore Hotels";
+}
+
+<style>
+    .hotel-heading {
+        font-family: Georgia, serif;
+        color: #F4F0E8;
+        font-size: 38px;
+        margin-bottom: 8px;
+    }
+
+    .hotel-subtitle {
+        color: #AAAFC0;
+        margin-bottom: 30px;
+    }
+
+    .hotel-card {
+        border: 1px solid #343C4D;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #202635;
+        color: #F4F0E8;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .hotel-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+
+    .hotel-image {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+
+    .hotel-price {
+        color: #C6A66B;
+        font-size: 23px;
+        font-weight: bold;
+    }
+
+    .hotel-rating {
+        background: #343344;
+        color: #E4C98E;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    .hotel-location {
+        color: #AAAFC0;
+    }
+
+    .hotel-description {
+        color: #D0D3DC;
+    }
+
+    .hotel-amenities {
+        color: #AAAFC0;
+    }
+
+    .hotel-card hr {
+        border-color: #424A5A;
+    }
+
+    .btn-luxury {
+        background: #C6A66B;
+        color: #171C28;
+        border: none;
+        padding: 10px 20px;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    .btn-luxury:hover {
+        background: #A98A50;
+        color: white;
+    }
+
+    .hotel-search-info,
+    .hotel-empty {
+        background: #202635;
+        border: 1px solid #343C4D;
+        border-radius: 12px;
+        color: #F4F0E8;
+    }
+</style>
+
+<div class="container py-5">
+
+    <h1 class="hotel-heading">Discover Your Stay.</h1>
+
+    <p class="hotel-subtitle">
+        Find beautiful places to stay and make every journey special.
+    </p>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Location as string))
+    {
+        <div class="p-3 mb-4 hotel-search-info">
+
+            <h5>Search Results for: @ViewBag.Location</h5>
+
+            @if (ViewBag.CheckIn != null && ViewBag.CheckOut != null)
+            {
+                <p class="mb-1">
+                    Check-in: @(((DateTime)ViewBag.CheckIn).ToString("dd MMM yyyy"))
+                    |
+                    Check-out: @(((DateTime)ViewBag.CheckOut).ToString("dd MMM yyyy"))
+                </p>
+            }
+
+            <p class="mb-0">Guests: @ViewBag.Guests</p>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var hotel in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="card hotel-card h-100">
+
+                        <img src="@hotel.ImageUrl"
+                             class="hotel-image"
+                             alt="@hotel.Name" />
+
+                        <div class="card-body p-4">
+
+                            <span class="hotel-rating">
+                                ⭐ @hotel.Rating.ToString("0.0") / 5
+                            </span>
+
+                            <h4 class="fw-bold mt-3">@hotel.Name</h4>
+
+                            <p class="hotel-location">
+                                📍 @hotel.Location
+                            </p>
+
+                            <p class="hotel-description">
+                                @hotel.Description
+                            </p>
+
+                            <hr />
+
+                            <span class="hotel-price">
+                                ₹@hotel.PricePerNight.ToString("N0")
+                            </span>
+
+                            <small style="color:#AAAFC0;"> / night</small>
+
+                            <p class="small hotel-amenities mt-3">
+                                @hotel.Amenities
+                            </p>
+
+                            <a asp-controller="Hotels"
+                               asp-action="Details"
+                               asp-route-id="@hotel.Id"
+                               class="btn btn-luxury w-100 mt-3">
+                                View Details
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="text-center p-5 hotel-empty">
+
+            <h3>No hotels found!</h3>
+
+            <p style="color:#AAAFC0;">
+                Try searching for another destination.
+            </p>
+
+            <a asp-controller="Hotels"
+               asp-action="Index"
+               class="btn btn-luxury">
+                View All Hotels
+            </a>
+
+        </div>
+    }
+
+</div>

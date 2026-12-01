@@ -1,0 +1,94 @@
+﻿
+@model IEnumerable<Travel_Mate.Models.Booking>
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container py-5">
+
+    <h1 style="font-family:Georgia,serif; color:#332C27;">
+        My Bookings
+    </h1>
+
+    <p class="text-muted mb-4">
+        All your Travel Mate stays in one place.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center p-5 shadow-sm"
+             style="background:#FFF8F1; border-radius:15px;">
+
+            <h3>No bookings yet!</h3>
+
+            <p class="text-muted">
+                Your next journey is waiting for you.
+            </p>
+
+            <a asp-controller="Hotels"
+               asp-action="Index"
+               class="btn"
+               style="background:#C65332; color:white;">
+                Explore Hotels
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var booking in Model)
+            {
+                <div class="col-md-6">
+
+                    <div class="card border-0 shadow-sm h-100"
+                         style="border-radius:14px;">
+
+                        <div class="card-body p-4">
+
+                            <h4>@booking.Hotel?.Name</h4>
+
+                            <p class="text-muted">
+                                📍 @booking.Hotel?.Location
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                <strong>Booking ID:</strong>
+                                @booking.BookingReference
+                            </p>
+
+                            <p>
+                                <strong>Check-in:</strong>
+                                @booking.CheckIn.ToString("dd MMM yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Check-out:</strong>
+                                @booking.CheckOut.ToString("dd MMM yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Guests:</strong>
+                                @booking.NumberOfGuests
+                            </p>
+
+                            <h5 style="color:#C65332;">
+                                ₹@booking.TotalPrice.ToString("N0")
+                            </h5>
+
+                            
+                            <span class="badge bg-success">Confirmed</span>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

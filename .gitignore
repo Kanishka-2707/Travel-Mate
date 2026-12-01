@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+Properties/PublishProfiles/
+*.pubxml
+*.publishsettings
+*.sql
+*.user

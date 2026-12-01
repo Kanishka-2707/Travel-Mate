@@ -1,0 +1,342 @@
+﻿
+@model IEnumerable<Travel_Mate.Models.Trip>
+
+@{
+    ViewData["Title"] = "My Trips";
+}
+
+<style>
+    .trips-hero {
+        background: linear-gradient(135deg, #202635, #171C28);
+        border: 1px solid #343C4D;
+    }
+
+    .trips-label {
+        color: #C6A66B;
+        letter-spacing: 2px;
+    }
+
+    .trips-heading {
+        color: #F4F0E8;
+        font-family: Georgia, serif;
+    }
+
+    .trips-subtitle {
+        color: #AAAFC0;
+    }
+
+    .trip-card {
+        background: #202635;
+        color: #F4F0E8;
+        border: 1px solid #343C4D;
+        border-radius: 14px;
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .trip-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.3);
+    }
+
+    .trip-card .card-title {
+        color: #F4F0E8;
+    }
+
+    .trip-destination {
+        color: #C6A66B;
+    }
+
+    .trip-info {
+        color: #D0D3DC;
+    }
+
+    .trip-info strong {
+        color: #C6A66B;
+    }
+
+    .trip-filter {
+        background: #202635;
+        color: #F4F0E8;
+        border: 1px solid #343C4D;
+    }
+
+    .trip-filter::placeholder {
+        color: #AAAFC0;
+    }
+
+    .trip-filter:focus {
+        background: #202635;
+        color: #F4F0E8;
+        border-color: #C6A66B;
+        box-shadow: 0 0 0 .2rem rgba(198,166,107,.15);
+    }
+
+    .trip-filter option {
+        background: #202635;
+        color: #F4F0E8;
+    }
+
+    .btn-trip-gold {
+        background: #C6A66B;
+        border-color: #C6A66B;
+        color: #171C28;
+        font-weight: 600;
+    }
+
+    .btn-trip-gold:hover {
+        background: #A98A50;
+        border-color: #A98A50;
+        color: white;
+    }
+
+    .btn-trip-outline {
+        border: 1px solid #C6A66B;
+        color: #C6A66B;
+    }
+
+    .btn-trip-outline:hover {
+        background: #C6A66B;
+        color: #171C28;
+    }
+
+    .trip-empty {
+        background: #202635;
+        border: 1px solid #343C4D;
+        color: #F4F0E8;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+
+    <!-- PAGE HEADING -->
+    <div class="p-4 p-md-5 mb-5 rounded-4 shadow-sm trips-hero">
+
+        <p class="text-uppercase fw-bold mb-2 trips-label">
+            YOUR NEXT ADVENTURE STARTS HERE
+        </p>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+
+            <div>
+                <h1 class="fw-bold mb-2 trips-heading">
+                    Explore Your Trips ✈️
+                </h1>
+
+                <p class="trips-subtitle mb-0">
+                    Keep your plans organized and make every journey memorable.
+                </p>
+            </div>
+
+            <a asp-controller="Trips"
+               asp-action="Create"
+               class="btn btn-trip-gold btn-lg rounded-pill px-4">
+                + Add New Trip
+            </a>
+
+        </div>
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <form asp-controller="Trips"
+          asp-action="Index"
+          method="get"
+          class="mb-4">
+
+        <div class="row g-3">
+
+            <div class="col-lg-4 col-md-6">
+                <input type="text"
+                       name="searchString"
+                       value="@ViewData["CurrentFilter"]"
+                       class="form-control form-control-lg trip-filter"
+                       placeholder="🔍 Search trip or destination..." />
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <input type="number"
+                       name="maxBudget"
+                       value="@ViewData["MaxBudget"]"
+                       min="0"
+                       step="0.01"
+                       class="form-control form-control-lg trip-filter"
+                       placeholder="Max budget ₹" />
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <select name="sortOrder"
+                        class="form-select form-select-lg trip-filter">
+                    <option value="">Sort by Budget</option>
+                    <option value="budget_asc">Low to High</option>
+                    <option value="budget_desc">High to Low</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <select name="favoritesOnly"
+                        class="form-select form-select-lg trip-filter">
+                    <option value="false">All Trips</option>
+                    <option value="true">❤️ My Wishlist</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2 col-md-12 d-flex gap-2">
+                <button type="submit"
+                        class="btn btn-trip-gold flex-fill">
+                    Search
+                </button>
+
+                <a asp-controller="Trips"
+                   asp-action="Index"
+                   class="btn btn-trip-outline">
+                    Clear
+                </a>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- TRIP CARDS -->
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var trip in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card trip-card h-100 shadow rounded-4">
+
+                        <div class="card-body p-4">
+
+                            <h5 class="card-title fw-bold mb-2">
+                                @trip.Title
+                            </h5>
+
+                            @{
+                                var today = DateTime.Today;
+
+                                var status = today < trip.StartDate.Date
+                                    ? "Upcoming"
+                                    : today > trip.EndDate.Date
+                                        ? "Completed"
+                                        : "Ongoing";
+
+                                var statusClass = status == "Upcoming"
+                                    ? "bg-success"
+                                    : status == "Completed"
+                                        ? "bg-secondary"
+                                        : "bg-primary";
+                            }
+
+                            <span class="badge @statusClass rounded-pill mb-3">
+                                @status
+                            </span>
+
+                            <p class="trip-destination mb-3">
+                                📍 @trip.Destination
+                            </p>
+
+                            <div class="trip-info">
+
+                                <p class="mb-2">
+                                    <strong>Start Date:</strong><br />
+                                    @trip.StartDate.ToString("dd MMM yyyy")
+                                </p>
+
+                                <p class="mb-2">
+                                    <strong>End Date:</strong><br />
+                                    @trip.EndDate.ToString("dd MMM yyyy")
+                                </p>
+
+                                <p class="mb-2">
+                                    <strong>Trip Duration:</strong>
+                                    @((trip.EndDate.Date - trip.StartDate.Date).Days + 1) days
+                                </p>
+
+                                <p class="mb-3">
+                                    <strong>Budget:</strong>
+                                    @trip.Budget.ToString("C")
+                                </p>
+
+                            </div>
+
+                            <!-- WISHLIST -->
+                            <form asp-controller="Trips"
+                                  asp-action="ToggleFavorite"
+                                  asp-route-id="@trip.Id"
+                                  method="post"
+                                  class="mb-2">
+
+                                <button type="submit"
+                                        class="btn @(trip.IsFavorite ? "btn-danger" : "btn-outline-danger") rounded-pill px-3">
+                                    @(trip.IsFavorite ? "❤️ Remove from Wishlist" : "♡ Add to Wishlist")
+                                </button>
+
+                            </form>
+
+                            <!-- VIEW DETAILS -->
+                            <a asp-controller="Trips"
+                               asp-action="Details"
+                               asp-route-id="@trip.Id"
+                               class="btn btn-trip-gold rounded-pill px-3">
+                                👁️ View Details
+                            </a>
+
+                            <!-- EDIT AND DELETE -->
+                            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                                <a asp-controller="Trips"
+                                   asp-action="Edit"
+                                   asp-route-id="@trip.Id"
+                                   class="btn btn-warning rounded-pill px-3">
+                                    ✏️ Edit Trip
+                                </a>
+
+                                <form asp-controller="Trips"
+                                      asp-action="Delete"
+                                      asp-route-id="@trip.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this trip?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-danger rounded-pill px-3">
+                                        🗑️ Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <!-- EMPTY STATE -->
+        <div class="text-center p-5 rounded-4 shadow-sm trip-empty">
+
+            <h2 class="fw-bold mb-3 trips-heading">
+                No trips yet! 🌍
+            </h2>
+
+            <p class="trips-subtitle mb-4">
+                Your next adventure is waiting to be planned.
+            </p>
+
+            <a asp-controller="Trips"
+               asp-action="Create"
+               class="btn btn-trip-gold rounded-pill px-4">
+                Plan Your First Trip
+            </a>
+
+        </div>
+    }
+
+</div>
